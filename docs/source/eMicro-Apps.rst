@@ -76,8 +76,9 @@ BBTools
 
 **Reference**: http://sourceforge.net/projects/bbmap/
 
-**Reference** (BBMerge): Bushnell, B., Rood, J., & Singer, E. (2017). BBMerge – Accurate paired shotgun read merging
-via overlap. PLOS ONE, 12(10), e0185056. https://doi.org/10.1371/journal.pone.0185056
+**Reference** (BBMerge): Bushnell, B., Rood, J., & Singer, E. (2017). BBMerge – Accurate paired shotgun read 
+merging via overlap. PLOS ONE, 12(10), e0185056. https://doi.org/10.1371/journal.pone.0185056
+
 
 **Short description**: BBTools is a suite of fast, multi-threaded bioinformatics tools designed for analysis of DNA and
 RNA sequence data. BBTools can handle common sequencing file formats such as fastq, fasta, sam, scarf, fasta+qual,
@@ -133,8 +134,8 @@ BWA
 
 **Website**: https://github.com/lh3/bwa
 
-**Reference**: Li, H. & Durbin, R. Fast and accurate short read alignment with Burrows-Wheeler transform.
-Bioinformatics 25, 1754–60 (2009).
+**Reference**: Li, H., & Durbin, R. (2009). Fast and accurate short read alignment with Burrows–Wheeler transform. 
+Bioinformatics, 25(14), 1754–1760. https://doi.org/10.1093/bioinformatics/btp324
 
 **Short description**: BWA is a software package for mapping DNA sequences against a large reference genome, such as
 the human genome. It consists of three algorithms: BWA-backtrack, BWA-SW and BWA-MEM. The first algorithm is designed
@@ -154,9 +155,11 @@ than BWA-backtrack for 70-100bp Illumina reads.
 bcftools
 ~~~~~~~
 
-**Website**: Coming soon!
+**Website**: https://github.com/samtools/bcftools
 
-**Reference**: Coming soon!
+**Reference**: Danecek, P., Bonfield, J. K., Liddle, J., Marshall, J., Ohan, V., Pollard, M. O., Whitwham, A., Keane, 
+T., McCarthy, S. A., Davies, R. M., & Li, H. (2021). Twelve years of samtools and bcftools. GigaScience, 10(2), giab008. 
+https://doi.org/10.1093/gigascience/giab008
 
 **Short description**: Coming soon!
 
@@ -170,9 +173,11 @@ bcftools
 Cramino
 ~~~~~~~
 
-**Website**: Coming soon!
+**Website**: https://github.com/wdecoster/cramino
 
-**Reference**: Coming soon!
+**Reference**: De Coster, W., & Rademakers, R. (2023). NanoPack2: Population-scale evaluation of long-read sequencing data. 
+Bioinformatics, 39(5), btad311. https://doi.org/10.1093/bioinformatics/btad311
+
 
 **Short description**: Coming soon!
 
@@ -186,7 +191,7 @@ Cramino
 Dorado
 ~~~~~~~
 
-**Website**: Coming soon!
+**Website**: https://github.com/nanoporetech/dorado
 
 **Reference**: Coming soon!
 
@@ -203,6 +208,8 @@ FastQC
 ~~~~~~~
 
 **Website**: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+
+**Reference**: 
 
 **Short description**: FastQC aims to provide a simple way to do some quality control checks on raw sequence data
 coming from high throughput sequencing pipelines. It provides a modular set of analyses which you can use to give a
@@ -232,9 +239,12 @@ quick impression of whether your data has any problems of which you should be aw
 GOTTCHA2
 ~~~~~~~
 
-**Website**: Coming soon!
+**Website**: https://github.com/poeli/GOTTCHA2
 
-**Reference**: Coming soon!
+**Reference**: Freitas, T. A. K., Li, P.-E., Scholz, M. B., & Chain, P. S. G. (2015). Accurate read-based metagenome 
+characterization using a hierarchical suite of unique signatures. Nucleic Acids Research, 43(10), e69–e69. 
+https://doi.org/10.1093/nar/gkv180
+
 
 **Short description**: Coming soon!
 
@@ -248,7 +258,7 @@ GOTTCHA2
 Guppy
 ~~~~~~~
 
-**Website**: Coming soon!
+**Website**: https://nanoporetech.com/software/other/guppy
 
 **Reference**: Coming soon!
 
@@ -270,8 +280,8 @@ Kraken2
 
 **Manual**: https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown
 
-**Reference**: Wood, D. E., Lu, J. & Langmead, B. Improved metagenomic analysis with Kraken 2. Genome Biol. 20, 257
-(2019). https://doi.org/10.1186/s13059-019-1891-0
+**Reference**: Wood, D. E., Lu, J., & Langmead, B. (2019). Improved metagenomic analysis with Kraken 2. Genome Biology, 
+20(1), 257. https://doi.org/10.1186/s13059-019-1891-0
 
 **Short description**: Kraken 2 is the newest version of Kraken, a taxonomic classification system using exact
 k-mer matches to achieve high accuracy and fast classification speeds. This classifier matches each k-mer within a
@@ -297,9 +307,14 @@ Note: Please check the kraken2_dbs folder for additional databases!
 MetaPhlAn
 ~~~~~~~
 
-**Website**: Coming soon!
+**Website**: https://github.com/biobakery/MetaPhlAn
 
-**Reference**: Coming soon!
+**Reference**: Blanco-Míguez, A., Beghini, F., Cumbo, F., McIver, L. J., Thompson, K. N., Zolfo, M., Manghi, P., 
+Dubois, L., Huang, K. D., Thomas, A. M., Nickols, W. A., Piccinno, G., Piperni, E., Punčochář, M., Valles-Colomer, 
+M., Tett, A., Giordano, F., Davies, R., Wolf, J., … Segata, N. (2023). Extending and improving metagenomic taxonomic 
+profiling with uncharacterized species using MetaPhlAn 4. Nature Biotechnology, 41(11), 1633–1644. 
+https://doi.org/10.1038/s41587-023-01688-w
+
 
 **Short description**: Coming soon!
 
@@ -341,10 +356,10 @@ NanoFilt
 
 **Website**: https://github.com/wdecoster/nanofilt
 
-**Short Description**: Filtering and trimming of long read sequencing data.
-
 **Reference**: De Coster, W., D’Hert, S., Schultz, D. T., Cruts, M. & Van Broeckhoven, C. NanoPack: visualizing and
 processing long-read sequencing data. Bioinformatics 34, 2666–2669 (2018). https://doi.org/10.1093/bioinformatics/bty149
+
+**Short Description**: Filtering and trimming of long read sequencing data.
 
 **Singularity Use**:
 
@@ -363,10 +378,10 @@ NanoStat
 
 **Website**: https://github.com/wdecoster/nanostat
 
-**Short Description**: Calculate various statistics from a long read sequencing dataset in fastq, bam or albacore sequencing summary format.
-
 **Reference**: De Coster, W., D’Hert, S., Schultz, D. T., Cruts, M. & Van Broeckhoven, C. NanoPack: visualizing and
 processing long-read sequencing data. Bioinformatics 34, 2666–2669 (2018). https://doi.org/10.1093/bioinformatics/bty149
+
+**Short Description**: Calculate various statistics from a long read sequencing dataset in fastq, bam or albacore sequencing summary format.
 
 **Singularity Use**:
 
@@ -447,8 +462,6 @@ QUAST/MetaQUAST
 
 **Manual**: http://cab.cc.spbu.ru/quast/manual.html
 
-**Short Description**: The project aim is to create easy-to-use tools for genome assemblies evaluation and comparison.
-
 **Reference**: Gurevich, A., Saveliev, V., Vyahhi, N., & Tesler, G. (2013). QUAST: Quality assessment tool for genome
 assemblies. Bioinformatics, 29(8), 1072–1075. https://doi.org/10.1093/bioinformatics/btt086
 
@@ -459,6 +472,8 @@ https://doi.org/10.1093/bioinformatics/btw379
 **Reference (using v5.x)**: Mikheenko, A., Prjibelski, A., Saveliev, V., Antipov, D., & Gurevich, A. (2018). Versatile
 genome assembly evaluation with QUAST-LG. Bioinformatics, 34(13), i142–i150.
 https://doi.org/10.1093/bioinformatics/bty266
+
+**Short Description**: The project aim is to create easy-to-use tools for genome assemblies evaluation and comparison.
 
 **Singularity use**:
 
@@ -488,7 +503,7 @@ SAMBAMBA
 
 **Website**: https://github.com/lomereiter/sambamba
 
-**Reference**:
+**Reference**: Coming soon!
 
 **Short description**: Sambamba is a high performance highly parallel robust and fast tool (and library), written in
 the D programming language, for working with SAM and BAM files. Because of its efficiency Sambamba is an important
@@ -525,6 +540,8 @@ SRA Toolkit
 **Website**: https://www.ncbi.nlm.nih.gov/sra/docs/toolkitsoft/
 
 **Website 2**: https://github.com/ncbi/sra-tools/wiki
+
+**Reference**: Coming soon!
 
 **Singularity use**:
 
