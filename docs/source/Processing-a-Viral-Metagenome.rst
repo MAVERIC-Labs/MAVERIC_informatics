@@ -310,7 +310,7 @@ that should assemble your data.
     #SBATCH -t 24:00:00
     #SBATCH -n 48
     #SBATCH -J SPAdes
-    #SBATCH --account=PAS1117
+    #SBATCH --account=your_account_here
     #SBATCH --partition=hugemem
 
     # Load the SPAdes module - or can be loaded directly
@@ -391,7 +391,7 @@ And now, what if we wanted to use a different assembler, let's say MEGAHIT?
     #SBATCH -t 4:00:00
     #SBATCH -n 48
     #SBATCH -J MEGAHIT
-    #SBATCH --account=PAS1117
+    #SBATCH --account=your_account_here
     #SBATCH --partition=hugemem
 
 
@@ -476,7 +476,7 @@ First, we'll run an initial pass using VirSorter2
     #SBATCH -N 1
     #SBATCH -t 4:00:00
     #SBATCH -n 40
-    #SBATCH --account=PAS1117
+    #SBATCH --account=your_account_here
     #SBATCH -J VS2_p1
 
     # Load the SPAdes module - or can be loaded directly
@@ -512,7 +512,7 @@ Next, run CheckV...
     #SBATCH -N 1
     #SBATCH -t 1:00:00
     #SBATCH -n 40
-    #SBATCH --account=PAS1117
+    #SBATCH --account=your_account_here
     #SBATCH -J CheckV
 
     # Load the SPAdes module - or can be loaded directly
@@ -573,7 +573,7 @@ Now re-run VirSorter2.
     #SBATCH -N 1
     #SBATCH -t 4:00:00
     #SBATCH -n 40
-    #SBATCH --account=PAS1117
+    #SBATCH --account=your_account_here
     #SBATCH -J VS2_p2
 
     # Load VirSorter
@@ -613,13 +613,13 @@ To do this, we’ll use DRAM-v to identify AMGs (more below) and to identify “
 
     #!/bin/bash
     #SBATCH -N 1
-    #SBATCH -t 120:00:00
+    #SBATCH -t 48:00:00
     #SBATCH -n 40
-    #SBATCH --account=PAS1117
+    #SBATCH --account=your_account_here
     #SBATCH -J DRAMv
 
-    # Load the SPAdes module - or can be loaded directly
-    dramLoc=/users/PAS1117/osu9664/eMicro-Apps/DRAM-PAS1573-1.2.1.sif
+    # Locate the DRAMv apptainer
+    dramLoc=/fs/ess/PAS1117/modules/singularity/DRAM-1.4.6_nokegg.sif
     workDir="/fs/project/PAS1117/viral_ecogenomics_pipeline"
 
     cd $workDir
@@ -631,11 +631,16 @@ To do this, we’ll use DRAM-v to identify AMGs (more below) and to identify “
     # Variables to pass to DRAMv annotate
     opts="--skip_trnascan --threads 40 --min_contig_size 1000"
     outDir="${workDir}/analyses/DRAMv-annotate"
+    dbDir="${workDir}/DRAM_dbs/1.4.6"
 
-    time dramLoc annotate -i $fasta_input -v $affi_input -o $outDir $opts
+    rm -rf "${outDir}"
+    rm -rf "${workDir}/analyses/DRAMv-distill"
 
+    time apptainer exec --bind ${dbDir}:/databases/DRAM ${dramLoc} DRAM-v.py annotate \
+        -i ${fasta_input} -v ${affi_input} -o ${outDir} ${opts}
     # Then summarize
-    time dramLoc distill -i $outDir/annotations.tsv -o "${workDir}/analyses/DRAMv-distill"
+    time apptainer exec --bind ${dbDir}:/databases/DRAM ${dramLoc} DRAM-v.py  distill \
+        -i "${outDir}/annotations.tsv" -o "${workDir}/analyses/DRAMv-distill"
 
 Two things to notice. 1) We're still continuing with the  `VirSorter2 SOP <https://dx.doi.org/10.17504/protocols.io.bwm5pc86>`_
 and 2) we're using a special apptainer version of DRAMv. Feel free to use the module version or your own installation.
@@ -643,13 +648,12 @@ and 2) we're using a special apptainer version of DRAMv. Feel free to use the mo
 Let's see how long this took.
 
 .. code-block:: bash
+    $ sacct -j 56428442 --format "CPUTime,MaxRSS,Elapsed"
+       CPUTime     MaxRSS    Elapsed 
+    ---------- ---------- ---------- 
+    3-10:30:40  24807860K   02:03:46 
 
-    $ sacct -j 5371984 --format "CPUTime,MaxRSS,Elapsed"
-       CPUTime     MaxRSS    Elapsed
-    ---------- ---------- ----------
-    135-17:22:00   9029732K 3-09:26:03
-
-Three days and 9 hours using 40 cores to annotate 3313 contigs.
+2 hours using 40 cores to annotate 3313 contigs.
 
 Next, we need to screen based on the viral and host genes, hallmark genes, and contig lengths between CheckV and VirSorter2,
 and incorporate DRAM results in order to have confidence in our viral calls. The VirSorter2 SOP has a general set of
@@ -657,7 +661,7 @@ guidelines we can use. Basically, they're screening categories: Keep1, Keep2, Ma
 
 We've written a short python script that can handle some of the basic filtering, but *cannot substitute for manually verifying the results.*
 Please look through the "Manual curation" (Step 5) of the VirSorter2 SOP documentation. If you want results you can be confident
-in, ensure you go through them.
+in, ensure you go through them. Please note that modules from the python script needs to be downloaded locally.
 
 .. code-block:: bash
 
@@ -665,7 +669,7 @@ in, ensure you go through them.
     #SBATCH -N 1
     #SBATCH -t 00:05:00
     #SBATCH -n 1
-    #SBATCH --account=PAS1117
+    #SBATCH --account=your_account_here
     #SBATCH -J VS2-SOP
 
     workDir="/fs/project/PAS1117/viral_ecogenomics_pipeline"
@@ -710,7 +714,7 @@ geNomad
     #SBATCH -t 24:00:00
     #SBATCH -n 48
     #SBATCH -J geNomad
-    #SBATCH --account=PAS1117
+    #SBATCH --account=your_account_here
     #SBATCH --partition=hugemem
 
     # load the geNomad apptainer
@@ -737,81 +741,72 @@ geNomad
 DeepVirFinder
 Coming soon!
 
-Preparing for vConTACT2 and Running vConTACT2
+Preparing for vConTACT3 and Running vConTACT3
 ---------------------------------------------
 
-vConTACT2 is a tool to classify viral genomes. But first, we need to get the input files setup. In the script below,
-we'll run prodigal first - to generate proteins - and then use an accessory function to prepare vConTACT2 files.
-
-.. code-block:: bash
+vConTACT3 is a tool to classify viral genomes.
 
     #!/bin/bash
     #SBATCH -N 1
     #SBATCH -t 4:00:00
     #SBATCH -n 48
-    #SBATCH -J vConTACT2
-    #SBATCH --account=PAS1117    
+    #SBATCH -J vConTACT3
+    #SBATCH --account=your_account_here
     #SBATCH --partition=hugemem
-    
-    module use /fs/project/PAS1117/modulefiles
 
     # Directories
     workDir="/fs/project/PAS1117/viral_ecogenomics_pipeline"
 
-    # Generate files suitable for vConTACT2
-    prodigalLoc="/users/PAS1117/osu9664/eMicro-Apps/Prodigal-2.6.3.img"
+    # Run vConTACT3
+    vcontact3Loc="/fs/ess/PAS1117/modules/singularity/vcontact3-3.2.4.sif"
     input_fna="${workDir}/analyses/VS2-SOP/final-viral-scored.fa"
-    prodigal_outputDir="${workDir}/analyses/Prodigal_output"
+    outputDir="${workDir}/analyses/vConTACT3_output"
+    db_path="${workDir}/vcontact3_db/db"
 
-    mkdir $prodigal_outputDir
-
-    time $prodigalLoc -i $input_fna -p meta -a $prodigal_outputDir/VirSorter2_genomes.faa \
-    -o $prodigal_outputDir/VirSorter2_genomes.prodigal
-
-    # Run vConTACT2
-    vcontact2Loc="/users/PAS1117/osu9664/eMicro-Apps/vConTACT2-0.9.20.sif"
-    outputDir="${workDir}/analyses/vConTACT2_output"
-
-    time apptainer exec $vcontact2Loc vcontact2_gene2genome -p $prodigal_outputDir/VirSorter2_genomes.faa \
-    -o $prodigal_outputDir/VirSorter2_proteins.csv -s Prodigal-FAA
-
-    time $vcontact2Loc --pcs-mode MCL --vcs-mode ClusterONE --threads 48 --raw-proteins $prodigal_outputDir/VirSorter2_genomes.faa \
-    --rel-mode Diamond --proteins-fp $prodigal_outputDir/VirSorter2_proteins.csv --db 'ProkaryoticViralRefSeq201-Merged' \
-    --output-dir $outputDir
-
-    wait
+    time apptainer exec --bind ${workDir},${db_path} $vcontact3Loc vcontact3 run \
+        --nucleotide $input_fna \
+        --output $outputDir \
+        --db-domain "prokaryotes" \
+        --db-version 232 \
+        --db-path $db_path \
+        -t 48
 
 .. code-block:: bash
 
     $ sacct -j 5430686 --format "CPUTime,MaxRSS,Elapsed"
        CPUTime     MaxRSS    Elapsed
     ---------- ---------- ----------
-    3-05:38:24   9884748K   01:37:03
+    10:17:36  11675384K   00:12:52 
 
-The job only took 1 hr 37 min, provided 48 cores and 1.5 TB of memory. Based on the results,
-*we would not re-run this job with these parameters*! Next time, a "standard" 28, 40 or 48-core node on Owens or Pitzer
-would suffice.
+The job only took 12 min, provided 48 cores and 1.5 TB of memory.
 
-There are a lot of files generated from vConTACT2, here's a list of files that should be generated:
+There are a lot of files generated from vConTACT3, here's a list of files that should be generated:
 
 .. code-block:: bash
 
-    $ ls /fs/project/PAS1117/ben/VEP/analyses/vConTACT2_output
-    c1.clusters                             modules_mcl_5.0_modules.pandas
-    c1.ntw                                  modules_mcl_5.0_pcs.pandas
-    genome_by_genome_overview.csv           modules.ntwk
-    merged_df.csv                           sig1.0_mcl2.0_clusters.csv
-    merged.dmnd                             sig1.0_mcl2.0_contigs.csv
-    merged.faa                              sig1.0_mcl2.0_modsig1.0_modmcl5.0_minshared3_link_mod_cluster.csv
-    merged.self-diamond.tab                 sig1.0_mcl5.0_minshared3_modules.csv
-    merged.self-diamond.tab.abc             vConTACT_contigs.csv
-    merged.self-diamond.tab.mci             vConTACT_pcs.csv
-    merged.self-diamond.tab_mcl20.clusters  vConTACT_profiles.csv
-    merged.self-diamond.tab_mcxload.tab     vConTACT_proteins.csv
-    modules_mcl_5.0.clusters                viral_cluster_overview.csv
+    $ ls /fs/project/PAS1117/viral_ecogenomics_pipeline/analyses/vConTACT3_output
+    exports                                             HMMprofile.0.4_SqRoot_dist_and_shared_genes.h5
+    final-viral-scored.faa                              HMMprofile.0.5.merged.faa
+    final-viral-scored.g2g.parquet                      HMMprofile.0.5_SqRoot_dist_and_shared_genes.h5
+    final-viral-scored.markers.pkl.gz                   HMMprofile.0.6.merged.faa
+    final-viral-scored.nucl.parquet                     HMMprofile.0.6_SqRoot_dist_and_shared_genes.h5
+    final-viral-scored.prokaryotes.gbga.pkl.gz          HMMprofile.0.7.merged.faa
+    final-viral-scored.prokaryotes.performance.pkl.gz   HMMprofile.0.7_SqRoot_dist_and_shared_genes.h5
+    final-viral-scored.prokaryotes.profile.pkl.gz       HMMprofile_components.h5
+    final-viral-scored.prokaryotes.resolver.pkl.gz      HMMprofile_crosstabs.h5
+    final-viral-scored.vog_hits.parquet                 HMMprofile_gene_support.h5
+    final-viral-scored.vog_hits.tsv.gz                  HMMprofile_mLayer_dist_ntw.h5
+    final-viral-scored.vog_protein_hits.parquet         HMMprofile_mLayer_shared_ntw.h5
+    HMMprofile.0.3.merged.faa                           HMMprofile_vog_support.h5
+    HMMprofile.0.3_SqRoot_dist_and_shared_genes.h5      vConTACT3_3.2.4.log
+    HMMprofile.0.4.merged.faa
 
-The two most important files are "genome_by_genome_overview.csv", which provides an overview of all the genomes that
-were processed by vConTACT2, and "c1.ntw", which contains the network.
+The most important file is "/exports/final_assignments.csv", which contains the predicted taxonomic assignments
+for each input genome or contig and basic genome statistics. Included with this file are all the references 
+available in the database.
+
+For the cytoscape section, you will need to add "--exports cytoscape" to the vContact3 script. This will add another 
+folder to the vContact3 outputs "networks" and a cyjs file will be used for the following section.
 
 Next, you can examine the network OR the viral clusters.
 
@@ -855,7 +850,7 @@ We'll use DRAM-v to identify AMGs (more below) *and* to identify "suspicious" ge
     #SBATCH -N 1
     #SBATCH -t 120:00:00
     #SBATCH -n 40
-    #SBATCH --account=PAS1117
+    #SBATCH --account=your_account_here
     #SBATCH -J DRAMv
 
     # Load the SPAdes module - or can be loaded directly
