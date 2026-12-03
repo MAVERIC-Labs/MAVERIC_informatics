@@ -744,6 +744,8 @@ Preparing for vConTACT3 and Running vConTACT3
 
 vConTACT3 is a tool to classify viral genomes.
 
+.. code-block:: bash
+
     #!/bin/bash
     #SBATCH -N 1
     #SBATCH -t 4:00:00
