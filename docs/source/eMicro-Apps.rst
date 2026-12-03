@@ -2109,6 +2109,22 @@ GRAViTy-V2
     Coming soon!
 
 
+HieViSearch
+~~~~~~
+
+**Website**: https://github.com/pswapnesh/HieViSearch/
+
+**Reference**: Coming soon!
+
+**Short description**: Coming soon!
+
+**Singularity use**:
+
+.. code-block:: bash
+    
+    Coming soon!
+
+
 iPHoP
 ~~~~~
 
@@ -2270,6 +2286,22 @@ sequencing data.
     singularity run /users/PAS1117/osu9664/eMicro-Apps/MARVEL-0.1.simg
 
 
+Metabuli
+~~~~~~
+
+**Website**: https://github.com/steineggerlab/Metabuli
+
+**Reference**: Coming soon!
+
+**Short description**: Coming soon!
+
+**Singularity use**:
+
+.. code-block:: bash
+    
+    Coming soon!
+
+
 MetaPhinder
 ~~~~~~~~~~~
 
@@ -2347,6 +2379,22 @@ MetaPop requires:
     module load MetaPop/latest
 
     python $(which metapop_main.py) -i $bam_dir -r $input_contigs --threads $threads -o $out_dir -n $input_coverage
+
+
+PACMT
+~~~~~~
+
+**Website**: https://github.com/luanbei/PACMT
+
+**Reference**: Coming soon!
+
+**Short description**: Coming soon!
+
+**Singularity use**:
+
+.. code-block:: bash
+    
+    Coming soon!
 
 
 PhageTerm
@@ -2512,6 +2560,37 @@ reads/contigs then efficiently reconstructs the individual haplotypes from this 
 
     module use /fs/project/PAS1117/modulefiles
     module load SAVAGE
+
+taxmyPHAGE
+~~~~~~
+
+**Website**: https://github.com/amillard/tax_myPHAGE
+
+**Reference**: Coming soon!
+
+**Short description**: Coming soon!
+
+**Singularity use**:
+
+.. code-block:: bash
+    
+    Coming soon!
+
+
+vClassifier
+~~~~~~
+
+**Website**: https://github.com/AnantharamanLab/vClassifier
+
+**Reference**: Coming soon!
+
+**Short description**: Coming soon!
+
+**Singularity use**:
+
+.. code-block:: bash
+    
+    Coming soon!
 
 
 vclust
@@ -2831,6 +2910,53 @@ data. PeerJ 3:e985 https://doi.org/10.7717/peerj.985
 
 
 VIRSorter2
+~~~~~~
+
+**Website**: Coming soon!
+
+**Reference**: Coming soon!
+
+**Short description**: Coming soon!
+
+**Singularity use**:
+
+.. code-block:: bash
+    
+    Coming soon!
+
+VITAP
+~~~~~~
+
+**Website**: Coming soon!
+
+**Reference**: Coming soon!
+
+**Short description**: Coming soon!
+
+**Singularity use**:
+
+.. code-block:: bash
+    
+    Coming soon!
+
+
+VirTAXA
+~~~~~~
+
+**Website**: Coming soon!
+
+**Reference**: Coming soon!
+
+**Short description**: Coming soon!
+
+**Singularity use**:
+
+.. code-block:: bash
+    
+    Coming soon!
+
+
+ViTax
 ~~~~~~
 
 **Website**: Coming soon!

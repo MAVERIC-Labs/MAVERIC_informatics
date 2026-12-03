@@ -43,16 +43,17 @@ NCBI+SRA websites, or directly using their SRA Toolkit.
 
     # Move to project directory
     $ cd /fs/project/PAS1117/viral_ecogenomics_pipeline/
+    $ mkdir ERR594369_data
+    $ cd ERR594369_data
     $ time SRA_Toolkit.sif fasterq-dump -e 4 -p --split-files ERR594369
     join   :|-------------------------------------------------- 100.00%
     concat :|-------------------------------------------------- 100.00%
     spots read      : 37,151,587
     reads read      : 74,303,174
     reads written   : 74,303,174
-
-    real	21m9.644s
-    user	6m21.745s
-    sys	0m45.333s
+    real    14m35.878s
+    user    3m31.076s
+    sys     0m44.506s
 
 In the example above, we used *fasterq-dump*, which is designated to download two paired end read files in fastq format.
 We also specified 4 threads (-e 4) so it would run a little faster. There should be *two* output files: ERR594369_1.fastq
@@ -61,7 +62,7 @@ and ERR594369_2.fastq. fasterq-dump won't compress the files for you, so you'll 
 .. code-block:: bash
 
     # Compress files all files in the project directory
-    $ pigz -r /fs/project/PAS1117/viral_ecogenomics_pipeline/
+    $ pigz -r /fs/project/PAS1117/viral_ecogenomics_pipeline/ERR594369_data/
 
 Pigz stands for the parallel implementation of GZip and is a replacement for gzip that uses multiple processors and cores to compress data. It compresses data faster than gzip.
 
@@ -76,7 +77,7 @@ We'll be using both for examples, but typically stick with one and use it.
 
     $ time Trimmomatic-0.39-2.sif PE ERR594369_1.fastq.gz ERR594369_2.fastq.gz ERR594369_1_t_paired.fastq.gz ERR594369_1_t_unpaired.fastq.gz ERR594369_2_t_paired.fastq.gz ERR594369_2_t_unpaired.fastq.gz ILLUMINACLIP:/Trimmomatic-0.39/adapters/TruSeq3-PE.fa:2:30:10:2 LEADING:3 TRAILING:3 MINLEN:36
     TrimmomaticPE: Started with arguments:
-     ERR594369_1.fastq.gz ERR594369_2.fastq.gz ERR594369_1_t_paired.fastq.gz ERR594369_1_t_unpaired.fastq.gz ERR594369_2_t_paired.fastq.gz ERR594369_2_t_unpaired.fastq.gz ILLUMINACLIP:/Trimmomatic-0.36/adapters/TruSeq3-PE.fa:2:30:10:2 LEADING:3 TRAILING:3 MINLEN:36
+    ERR594369_1.fastq.gz ERR594369_2.fastq.gz ERR594369_1_t_paired.fastq.gz ERR594369_1_t_unpaired.fastq.gz ERR594369_2_t_paired.fastq.gz ERR594369_2_t_unpaired.fastq.gz ILLUMINACLIP:/Trimmomatic-0.36/adapters/TruSeq3-PE.fa:2:30:10:2 LEADING:3 TRAILING:3 MINLEN:36
     Using PrefixPair: 'TACACTCTTTCCCTACACGACGCTCTTCCGATCT' and 'GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT'
     ILLUMINACLIP: Using 1 prefix pairs, 0 forward/reverse sequences, 0 forward only sequences, 0 reverse only sequences
     Quality encoding detected as phred33
@@ -325,11 +326,8 @@ that should assemble your data.
 
     workDir="/fs/project/PAS1117/viral_ecogenomics_pipeline/"
     
-    mkdir /fs/project/PAS1117/viral_ecogenomics_pipeline/processed_reads
-    mv *_paired.fastq.gz /fs/project/PAS1117/viral_ecogenomics_pipeline/processed_reads
-    
-    pe1f="${workDir}/processed_reads/ERR594369_1_t_paired.fastq.gz"
-    pe1r="${workDir}/processed_reads/ERR594369_2_t_paired.fastq.gz"
+    pe1f="${workDir}/ERR594369_reads/Trimmomatic/ERR594369_1_t_paired.fastq.gz"
+    pe1r="${workDir}/ERR594369_reads/Trimmomatic/ERR594369_2_t_paired.fastq.gz"
 
     spadesRun="${spadesRun} --pe1-1 ${pe1f} --pe1-2 ${pe1r}"
 
@@ -356,12 +354,12 @@ For this job:
 
 .. code-block:: bash
 
-    $ sacct -j 5181167  --format "CPUTime,MaxRSS,Elapsed"
+    $ sacct -j your_job_numbere --format "CPUTime,MaxRSS,Elapsed"
        CPUTime     MaxRSS    Elapsed
     ---------- ---------- ----------
-    9-10:48:00  64883592K   04:43:30
+    6-15:16:48  48560476K   03:19:06 
 
-Oops! The job required ~65 GB and took 4 hr 43 minutes. Considerably less than I had anticipated. We can't do anything
+Oops! The job required ~65 GB and took 3 hrs 19 minutes. Considerably less than I had anticipated. We can't do anything
 about the GB requested, as asking for 48 cores will give you *at least* a large memory node. We could request 70 GB of
 memory, but OSC will still charge you for the whole node.
 
